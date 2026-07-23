@@ -59,19 +59,14 @@ impl ServerHandler for MusicBrainzServer {
     }
 
     fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
-            .with_server_info(Implementation::new(
-                env!("CARGO_CRATE_NAME"),
-                env!("CARGO_PKG_VERSION"),
-            ))
+        ServerInfo::new(ServerCapabilities::builder().enable_tools().build()).with_server_info(
+            Implementation::new(env!("CARGO_CRATE_NAME"), env!("CARGO_PKG_VERSION")),
+        )
     }
 }
 
 impl MusicBrainzServer {
-    async fn handle_lookup(
-        &self,
-        args: &Map<String, Value>,
-    ) -> Result<CallToolResult, ErrorData> {
+    async fn handle_lookup(&self, args: &Map<String, Value>) -> Result<CallToolResult, ErrorData> {
         let entity = get_str(args, "entity")?;
         let mbid = get_str(args, "mbid")?;
         validate_mbid(mbid)?;
@@ -87,10 +82,7 @@ impl MusicBrainzServer {
         )]))
     }
 
-    async fn handle_search(
-        &self,
-        args: &Map<String, Value>,
-    ) -> Result<CallToolResult, ErrorData> {
+    async fn handle_search(&self, args: &Map<String, Value>) -> Result<CallToolResult, ErrorData> {
         let entity = get_str(args, "entity")?;
         let query = get_str(args, "query")?;
         let limit = args.get("limit").and_then(|v| v.as_u64()).unwrap_or(25) as u8;
@@ -106,17 +98,17 @@ impl MusicBrainzServer {
         )]))
     }
 
-    async fn handle_browse(
-        &self,
-        args: &Map<String, Value>,
-    ) -> Result<CallToolResult, ErrorData> {
+    async fn handle_browse(&self, args: &Map<String, Value>) -> Result<CallToolResult, ErrorData> {
         let entity = get_str(args, "entity")?;
         let linked_by = get_str(args, "linkedBy")?;
         let mbid = get_str(args, "mbid")?;
         validate_mbid(mbid)?;
         let inc = get_inc(args);
         let limit = args.get("limit").and_then(|v| v.as_u64()).map(|v| v as u8);
-        let offset = args.get("offset").and_then(|v| v.as_u64()).map(|v| v as u16);
+        let offset = args
+            .get("offset")
+            .and_then(|v| v.as_u64())
+            .map(|v| v as u16);
 
         let result = self
             .client
@@ -146,16 +138,10 @@ impl MusicBrainzServer {
         )]))
     }
 
-    async fn handle_resolve(
-        &self,
-        args: &Map<String, Value>,
-    ) -> Result<CallToolResult, ErrorData> {
+    async fn handle_resolve(&self, args: &Map<String, Value>) -> Result<CallToolResult, ErrorData> {
         let url = get_str(args, "url")?;
         let (entity, mbid) = tools::resolve::parse_musicbrainz_url(url).ok_or_else(|| {
-            ErrorData::invalid_params(
-                format!("Cannot parse MusicBrainz URL: {url}"),
-                None,
-            )
+            ErrorData::invalid_params(format!("Cannot parse MusicBrainz URL: {url}"), None)
         })?;
         let inc = get_inc(args);
 
@@ -209,10 +195,9 @@ fn get_inc(map: &Map<String, Value>) -> Vec<String> {
 }
 
 fn validate_mbid(s: &str) -> Result<(), ErrorData> {
-    let uuid_re = regex::Regex::new(
-        r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-    )
-    .unwrap();
+    let uuid_re =
+        regex::Regex::new(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            .unwrap();
     if uuid_re.is_match(s) {
         Ok(())
     } else {

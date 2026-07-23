@@ -1,3 +1,4 @@
+use musicbrainz_rs::entity::CoverartResponse;
 use musicbrainz_rs::entity::area::Area;
 use musicbrainz_rs::entity::artist::Artist;
 use musicbrainz_rs::entity::event::Event;
@@ -10,7 +11,6 @@ use musicbrainz_rs::entity::release_group::ReleaseGroup;
 use musicbrainz_rs::entity::series::Series;
 use musicbrainz_rs::entity::url::Url;
 use musicbrainz_rs::entity::work::Work;
-use musicbrainz_rs::entity::CoverartResponse;
 use musicbrainz_rs::prelude::*;
 use serde_json::Value;
 
@@ -221,7 +221,8 @@ impl MusicBrainzClient {
             "series" => search_typed::<Series>(&qs, limit, offset).await,
             "genre" | "place" | "url" => Err(format!(
                 "Search for entity '{entity}' is not supported by musicbrainz_rs."
-            ).into()),
+            )
+            .into()),
             other => Err(format!("Unknown entity for search: {other}").into()),
         }
     }
@@ -242,177 +243,210 @@ impl MusicBrainzClient {
         // Unsupported combinations return a clear error.
         let result = match (entity, linked_by) {
             ("artist", "area") => {
-                let mut q = Artist::browse(); q.by_area(mbid);
+                let mut q = Artist::browse();
+                q.by_area(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("artist", "collection") => {
-                let mut q = Artist::browse(); q.by_collection(mbid);
+                let mut q = Artist::browse();
+                q.by_collection(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("artist", "recording") => {
-                let mut q = Artist::browse(); q.by_recording(mbid);
+                let mut q = Artist::browse();
+                q.by_recording(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("artist", "release") => {
-                let mut q = Artist::browse(); q.by_release(mbid);
+                let mut q = Artist::browse();
+                q.by_release(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("artist", "release-group") => {
-                let mut q = Artist::browse(); q.by_release_group(mbid);
+                let mut q = Artist::browse();
+                q.by_release_group(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("artist", "work") => {
-                let mut q = Artist::browse(); q.by_work(mbid);
+                let mut q = Artist::browse();
+                q.by_work(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
 
             ("release", "artist") => {
-                let mut q = Release::browse(); q.by_artist(mbid);
+                let mut q = Release::browse();
+                q.by_artist(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("release", "label") => {
-                let mut q = Release::browse(); q.by_label(mbid);
+                let mut q = Release::browse();
+                q.by_label(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("release", "recording") => {
-                let mut q = Release::browse(); q.by_recording(mbid);
+                let mut q = Release::browse();
+                q.by_recording(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("release", "release-group") => {
-                let mut q = Release::browse(); q.by_release_group(mbid);
+                let mut q = Release::browse();
+                q.by_release_group(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("release", "collection") => {
-                let mut q = Release::browse(); q.by_collection(mbid);
+                let mut q = Release::browse();
+                q.by_collection(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("release", "track") => {
-                let mut q = Release::browse(); q.by_track(mbid);
+                let mut q = Release::browse();
+                q.by_track(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("release", "track_artist") => {
-                let mut q = Release::browse(); q.by_track_artist(mbid);
+                let mut q = Release::browse();
+                q.by_track_artist(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
 
             ("recording", "artist") => {
-                let mut q = Recording::browse(); q.by_artist(mbid);
+                let mut q = Recording::browse();
+                q.by_artist(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("recording", "release") => {
-                let mut q = Recording::browse(); q.by_release(mbid);
+                let mut q = Recording::browse();
+                q.by_release(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("recording", "work") => {
-                let mut q = Recording::browse(); q.by_work(mbid);
+                let mut q = Recording::browse();
+                q.by_work(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
 
             ("release-group", "artist") => {
-                let mut q = ReleaseGroup::browse(); q.by_artist(mbid);
+                let mut q = ReleaseGroup::browse();
+                q.by_artist(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("release-group", "release") => {
-                let mut q = ReleaseGroup::browse(); q.by_release(mbid);
+                let mut q = ReleaseGroup::browse();
+                q.by_release(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("release-group", "collection") => {
-                let mut q = ReleaseGroup::browse(); q.by_collection(mbid);
+                let mut q = ReleaseGroup::browse();
+                q.by_collection(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
 
             ("label", "area") => {
-                let mut q = Label::browse(); q.by_area(mbid);
+                let mut q = Label::browse();
+                q.by_area(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("label", "release") => {
-                let mut q = Label::browse(); q.by_release(mbid);
+                let mut q = Label::browse();
+                q.by_release(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("label", "collection") => {
-                let mut q = Label::browse(); q.by_collection(mbid);
+                let mut q = Label::browse();
+                q.by_collection(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
 
             ("work", "artist") => {
-                let mut q = Work::browse(); q.by_artist(mbid);
+                let mut q = Work::browse();
+                q.by_artist(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("work", "collection") => {
-                let mut q = Work::browse(); q.by_collection(mbid);
+                let mut q = Work::browse();
+                q.by_collection(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
 
             ("area", "collection") => {
-                let mut q = Area::browse(); q.by_collection(mbid);
+                let mut q = Area::browse();
+                q.by_collection(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
 
             ("event", "area") => {
-                let mut q = Event::browse(); q.by_area(mbid);
+                let mut q = Event::browse();
+                q.by_area(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("event", "artist") => {
-                let mut q = Event::browse(); q.by_artist(mbid);
+                let mut q = Event::browse();
+                q.by_artist(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("event", "collection") => {
-                let mut q = Event::browse(); q.by_collection(mbid);
+                let mut q = Event::browse();
+                q.by_collection(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("event", "place") => {
-                let mut q = Event::browse(); q.by_place(mbid);
+                let mut q = Event::browse();
+                q.by_place(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
 
             ("place", "area") => {
-                let mut q = Place::browse(); q.by_area(mbid);
+                let mut q = Place::browse();
+                q.by_area(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
             ("place", "collection") => {
-                let mut q = Place::browse(); q.by_collection(mbid);
+                let mut q = Place::browse();
+                q.by_collection(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
 
             ("instrument", "collection") => {
-                let mut q = Instrument::browse(); q.by_collection(mbid);
+                let mut q = Instrument::browse();
+                q.by_collection(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
 
             ("series", "collection") => {
-                let mut q = Series::browse(); q.by_collection(mbid);
+                let mut q = Series::browse();
+                q.by_collection(mbid);
                 apply_limit_offset(&mut q, limit, offset);
                 serde_json::to_value(q.execute_async().await?)?
             }
@@ -420,7 +454,8 @@ impl MusicBrainzClient {
             _ => {
                 return Err(format!(
                     "Browse '{entity} by {linked_by}' is not supported by musicbrainz_rs."
-                ).into());
+                )
+                .into());
             }
         };
 
@@ -458,18 +493,38 @@ impl MusicBrainzClient {
 
 // ── Helpers ─────────────────────────────────────────────────────────────
 
-async fn search_typed<T>(query: &str, limit: u8, offset: u16) -> Result<Value, Box<dyn std::error::Error>>
+async fn search_typed<T>(
+    query: &str,
+    limit: u8,
+    offset: u16,
+) -> Result<Value, Box<dyn std::error::Error>>
 where
-    T: Search + musicbrainz_rs::entity::search::Searchable + serde::Serialize + serde::de::DeserializeOwned + Sync + Clone + musicbrainz_rs::APIPath,
+    T: Search
+        + musicbrainz_rs::entity::search::Searchable
+        + serde::Serialize
+        + serde::de::DeserializeOwned
+        + Sync
+        + Clone
+        + musicbrainz_rs::APIPath,
 {
     let mut q = T::search(query.to_string());
     q.limit(limit).offset(offset);
-    Ok(compact_value(serde_json::to_value(q.execute_async().await?)?))
+    Ok(compact_value(serde_json::to_value(
+        q.execute_async().await?,
+    )?))
 }
 
-fn apply_limit_offset<T: Clone>(q: &mut musicbrainz_rs::BrowseQuery<T>, limit: Option<u8>, offset: Option<u16>) {
-    if let Some(l) = limit { q.limit(l); }
-    if let Some(o) = offset { q.offset(o); }
+fn apply_limit_offset<T: Clone>(
+    q: &mut musicbrainz_rs::BrowseQuery<T>,
+    limit: Option<u8>,
+    offset: Option<u16>,
+) {
+    if let Some(l) = limit {
+        q.limit(l);
+    }
+    if let Some(o) = offset {
+        q.offset(o);
+    }
 }
 
 /// Restructure MusicBrainz release into Vorbis-comment–style flat output.
@@ -482,23 +537,43 @@ fn compact_value(mut v: Value) -> Value {
         if obj.contains_key("media") {
             return vorbisify_release(v);
         }
-        // For non-release entities, strip to tag-relevant fields
+        // For non-release entities, keep id + tag-relevant fields
         obj.retain(|k, _| {
             matches!(
                 k.as_str(),
-                "title" | "date" | "country" | "disambiguation" | "barcode"
-                    | "asin" | "status" | "quality" | "packaging"
+                "id" | "title" | "date" | "country" | "disambiguation"
+                    | "barcode" | "asin" | "status" | "quality" | "packaging"
                     | "artist-credit" | "release-group" | "media" | "releases"
                     | "cover-art-archive" | "text-representation"
                     | "name" | "sort-name" | "type" | "life-span" | "area"
-                    | "length"
+                    | "length" | "count" | "offset"
+                    // Entity list keys (search results)
+                    | "artists" | "recordings" | "release-groups"
+                    | "labels" | "works" | "areas" | "places" | "events"
+                    | "instruments" | "series"
+                    // Tag/genre data
+                    | "tags" | "genres"
             )
         });
         slim_artist_credit(obj);
-        // Recursively compact nested releases (for artist lookups)
-        if let Some(releases) = obj.get_mut("releases").and_then(|r| r.as_array_mut()) {
-            for rel in releases {
-                *rel = compact_value(rel.clone());
+        // Recursively compact nested entity arrays (search results, lookups)
+        for key in &[
+            "releases",
+            "artists",
+            "recordings",
+            "release-groups",
+            "labels",
+            "works",
+            "areas",
+            "places",
+            "events",
+            "instruments",
+            "series",
+        ] {
+            if let Some(arr) = obj.get_mut(*key).and_then(|r| r.as_array_mut()) {
+                for item in arr {
+                    *item = compact_value(item.clone());
+                }
             }
         }
     }
@@ -508,7 +583,11 @@ fn compact_value(mut v: Value) -> Value {
 /// Extract artist names from an artist-credit array, returning a Vec<String>.
 fn ac_names(ac: &Value) -> Vec<String> {
     ac.as_array()
-        .map(|a| a.iter().filter_map(|e| e.get("name").and_then(|n| n.as_str()).map(String::from)).collect())
+        .map(|a| {
+            a.iter()
+                .filter_map(|e| e.get("name").and_then(|n| n.as_str()).map(String::from))
+                .collect()
+        })
         .unwrap_or_default()
 }
 
@@ -518,6 +597,7 @@ fn vorbisify_release(v: Value) -> Value {
 
     let obj = v.as_object().unwrap();
     let album_title = obj.get("title").and_then(|t| t.as_str()).unwrap_or("");
+    let mbid = obj.get("id").and_then(|i| i.as_str()).unwrap_or("");
     let date = obj.get("date").and_then(|d| d.as_str()).unwrap_or("");
     let year: Option<i32> = date.split('-').next().and_then(|y| y.parse().ok());
     let country = obj.get("country").and_then(|c| c.as_str()).unwrap_or("");
@@ -531,7 +611,10 @@ fn vorbisify_release(v: Value) -> Value {
         .map(|arr| {
             arr.iter()
                 .filter_map(|li| {
-                    let name = li.get("label").and_then(|l| l.get("name")).and_then(|n| n.as_str());
+                    let name = li
+                        .get("label")
+                        .and_then(|l| l.get("name"))
+                        .and_then(|n| n.as_str());
                     let cat = li.get("catalog-number").and_then(|c| c.as_str());
                     name.map(|n| json!({"name": n, "catalog": cat}))
                 })
@@ -540,7 +623,11 @@ fn vorbisify_release(v: Value) -> Value {
         .unwrap_or_default();
 
     // Media → discs with tracks
-    let media = obj.get("media").and_then(|m| m.as_array()).cloned().unwrap_or_default();
+    let media = obj
+        .get("media")
+        .and_then(|m| m.as_array())
+        .cloned()
+        .unwrap_or_default();
     let total_discs = media.len() as u32;
     let mut total_tracks: u32 = 0;
     let mut discs: Vec<Value> = Vec::new();
@@ -581,7 +668,8 @@ fn vorbisify_release(v: Value) -> Value {
                             .map(|arr| {
                                 arr.iter()
                                     .filter_map(|rel| {
-                                        let typ = rel.get("type").and_then(|t| t.as_str()).unwrap_or("");
+                                        let typ =
+                                            rel.get("type").and_then(|t| t.as_str()).unwrap_or("");
                                         if typ == "composer" {
                                             rel.get("artist")
                                                 .and_then(|a| a.get("name"))
@@ -625,8 +713,8 @@ fn vorbisify_release(v: Value) -> Value {
         .and_then(|t| t.as_str())
         .unwrap_or("");
 
-    // Genres: from release-group.genres or tags
-    let genres: Vec<String> = obj
+    // Genres: from tags + release-group.genres
+    let mut genres: Vec<String> = obj
         .get("tags")
         .and_then(|t| t.as_array())
         .map(|arr| {
@@ -635,9 +723,24 @@ fn vorbisify_release(v: Value) -> Value {
                 .collect()
         })
         .unwrap_or_default();
+    // Also collect genres from release-group
+    if let Some(rg_genres) = obj
+        .get("release-group")
+        .and_then(|rg| rg.get("genres"))
+        .and_then(|g| g.as_array())
+    {
+        for g in rg_genres {
+            if let Some(name) = g.get("name").and_then(|n| n.as_str()) {
+                if !genres.contains(&name.to_string()) {
+                    genres.push(name.to_string());
+                }
+            }
+        }
+    }
 
     json!({
         "album": album_title,
+        "id": mbid,
         "album_artist": album_artist,
         "date": date,
         "year": year,

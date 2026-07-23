@@ -1,6 +1,6 @@
 use musicbrainz_mcp::MusicBrainzServer;
-use rmcp::transport::io;
 use rmcp::ServiceExt;
+use rmcp::transport::io;
 use tracing_subscriber::EnvFilter;
 
 #[tokio::main]
